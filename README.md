@@ -1,59 +1,40 @@
 # AI Loan Eligibility Checker
 
-## 1. Project Overview
+An educational, browser-based loan and personal finance project built with HTML, CSS, and JavaScript. It helps users explore an estimated EMI, debt-to-income (DTI) ratio, sample credit guidance, and general financial tips.
 
-The Loan Eligibility Checker is an educational web application that helps users explore basic loan and credit concepts. It includes a loan estimate, credit score guidance, an EMI calculator, and preset financial tips.
+> **Important:** This is a student demo, not a bank or lending service. It does not approve or reject real loan applications and does not provide financial advice. Its thresholds are simplified examples and may not match any lender's rules. Do not enter real personal or financial information.
 
-The project uses HTML5, CSS3, and JavaScript, with a dark glassmorphism-style interface. The current version does not connect to an AI service or make real lending decisions.
+## Project links
 
-## 2. Project Objectives
+- **Live demo:** https://dragonqueen-code.github.io/ai-loan-eligibility-checker/
+- **Source code:** https://github.com/dragonqueen-code/ai-loan-eligibility-checker
+- **Demo video:** Add your public demo video link here after uploading it.
 
-- Help users estimate a loan EMI and debt-to-income ratio.
-- Provide general credit score guidance.
-- Calculate monthly loan installments.
-- Share preset tips about responsible borrowing and financial planning.
-- Present financial information in an accessible, responsive interface.
+## Features
 
-## 3. Key Features
+1. **Loan estimate:** Takes age, monthly net income, existing monthly EMIs, requested loan amount, annual interest rate, and tenure. It estimates the EMI and DTI ratio. The displayed 35% and 50% bands are demo guidelines only.
+2. **Credit score guide:** Uses a selected sample score and repayment history to show general guidance. It is not a credit bureau check or a lender assessment.
+3. **EMI calculator:** Shows estimated monthly EMI, total interest, and total repayment for the supplied amount, annual rate, and tenure.
+4. **General financial tips:** Shows one of a few preset tips based on keywords in the question. **This feature is not connected to an AI service**, despite “AI” in the project name.
+5. **Responsive interface:** Layout adapts to desktop and mobile screens.
 
-### Loan Eligibility Estimate
+## Run the project
 
-Users enter their age, monthly income, existing EMIs, requested loan amount, interest rate, and loan tenure. The app calculates an estimated EMI and debt-to-income ratio using JavaScript.
+No installation or API key is needed.
 
-The result is an educational estimate, not a loan approval.
+1. Download or clone this repository.
+2. Open `index.html` in a modern web browser.
+3. Try each of the four sections with sample values.
 
-### Credit Score Guide
+The live version is hosted using GitHub Pages. To publish updates, push the changed files to the repository's configured GitHub Pages branch/source and wait for the Pages deployment to finish.
 
-Users select a sample credit score and repayment history to view general credit guidance. The guidance is illustrative and does not predict a lender’s decision.
+## How the estimate works
 
-### EMI Calculator
-
-Calculates the estimated monthly installment, total interest, and total payable amount from the loan amount, annual interest rate, and tenure.
-
-### General Financial Tips
-
-Displays preset tips based on the user’s question. This feature is not connected to Claude or another AI service.
-
-### User Interface
-
-- Dark glassmorphism design.
-- Organized sections and interactive forms.
-- Responsive layout for desktop and mobile screens.
-- Input validation and JavaScript calculations.
-
-## 4. Technologies Used
-
-- **HTML5:** Page structure and forms.
-- **CSS3:** Styling, layout, and responsive design.
-- **JavaScript:** Input handling, calculations, and interactive features.
-- **Git and GitHub:** Source code management.
-- **GitHub Pages:** Website hosting.
-
-## 5. Project Structure
+The app calculates EMI with the standard reducing-balance formula:
 
 ```text
-ai-loan-eligibility-checker/
-├── index.html
-├── style.css
-├── script.js
-└── README.md
+monthly rate = annual interest rate / 12 / 100
+number of payments = tenure in years × 12
+EMI = principal × monthly rate × (1 + monthly rate)^payments
+     / ((1 + monthly rate)^payments - 1)
+DTI = (existing monthly EMIs + estimated new EMI) / monthly net income × 100
