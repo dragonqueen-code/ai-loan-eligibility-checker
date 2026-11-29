@@ -5,7 +5,7 @@ Important: This is a student demo, not a bank or lending service. It does not ap
 Project Links
 - Live Demo: https://dragonqueen-code.github.io/ai-loan-eligibility-checker/
 - Source Code: https://github.com/dragonqueen-code/ai-loan-eligibility-checker
-- Demo Video: Add your video link here after uploading it.
+- Demo Video: https://drive.google.com/file/d/1DeT8Lg_vO_MsUWDM7BEYX60-ja17FoAe/view?usp=drivesdk
 Features
 1. Loan Eligibility Estimate: Uses age, monthly income, existing EMIs, requested loan amount, annual interest rate, and tenure to estimate the EMI and DTI ratio. The 35% and 50% bands are simplified demo guidelines.
 2. Credit Score Guide: Shows general guidance based on a sample credit score and repayment history. It does not check a credit bureau or predict a lender's decision.
